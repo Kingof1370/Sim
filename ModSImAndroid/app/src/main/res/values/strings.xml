@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">شبیه‌ساز مدولار فرآوری مواد معدنی (ModSIm)</string>
+    <string name="developer_info">توسعه‌دهنده: علی بهمنی</string>
+
+    <!-- Tab Titles -->
+    <string name="tab_flowsheet">فلوشیت (نقشه جریان)</string>
+    <string name="tab_parameters">تنظیمات واحدها</string>
+    <string name="tab_feed_stream">تعریف جریان خوراک</string>
+    <string name="tab_reports">گزارش‌ها و نمودارها</string>
+
+    <!-- Buttons & Actions -->
+    <string name="btn_add_unit">افزودن واحد صنعتی</string>
+    <string name="btn_add_stream">اتصال جریان (مسیر)</string>
+    <string name="btn_run_sim">اجرای شبیه‌سازی</string>
+    <string name="btn_clear_flowsheet">پاکسازی کامل</string>
+    <string name="btn_save">ذخیره تنظیمات</string>
+    <string name="btn_cancel">انصراف</string>
+    <string name="btn_edit_psd">ویرایش دانه بندی (PSD)</string>
+
+    <!-- Dialog & Messages -->
+    <string name="dialog_title_add_unit">افزودن واحد فرآیندی جدید</string>
+    <string name="dialog_title_unit_config">پیکربندی پارامترهای واحد</string>
+    <string name="dialog_title_stream_config">اتصال جریان جدید</string>
+    <string name="select_unit_type">انتخاب نوع دستگاه/واحد فرآیندی:</string>
+    <string name="enter_unit_name">نام یا کد شناسایی واحد (مانند Mill_01):</string>
+    <string name="select_source_unit">واحد مبدا:</string>
+    <string name="select_dest_unit">واحد مقصد:</string>
+    <string name="msg_sim_success">شبیه‌سازی با موفقیت انجام شد و همگرایی حاصل گردید!</string>
+    <string name="msg_sim_failed">خطا در شبیه‌سازی: عدم همگرایی در حلقه‌های برگشتی یا جریان نامعتبر.</string>
+    <string name="msg_invalid_params">لطفاً تمامی مقادیر عددی را به درستی وارد کنید.</string>
+
+    <!-- Unit Models (Farsi Translations of ModSIm) -->
+    <string name="model_conv_name">نوار نقاله (CONV)</string>
+    <string name="model_cscr_name">سرند لرزان مکانیکی (CSCR)</string>
+    <string name="model_dmcy_name">سیکلون واسطه سنگین (DMCY)</string>
+    <string name="model_dofi_name">جداکننده مغناطیسی با شدت بالا (DOFI)</string>
+    <string name="model_dyna_name">دیناویرپول (DYNA)</string>
+    <string name="model_elut_name">شستشو دهنده الوتریاتور (ELUT)</string>
+    <string name="model_emjc_name">سنگ‌شکن فکی/دواری تجربی (EMJC)</string>
+    <string name="model_wicy_name">هیدروسیکلون کلاسیفایر (WICY)</string>
+    <string name="model_mill_name">آسیای گلوله‌ای / آسیای میله‌ای (MILL)</string>
+    <string name="model_fltn_name">سلول/بانک فلوتاسیون (FLTN)</string>
+
+    <!-- Unit Parameter Labels (Persian) -->
+    <!-- Conveyor -->
+    <string name="param_conv_width">عرض تسمه نقاله (میلی‌متر):</string>
+    <string name="param_conv_freeboard">لبه آزاد تسمه (میلی‌متر):</string>
+    <string name="param_conv_angle">زاویه تراف آیدلرها (درجه):</string>
+    <string name="param_conv_speed">سرعت حرکت تسمه (متر بر ثانیه):</string>
+    <string name="param_conv_repose">زاویه استقرار طبیعی مواد (درجه):</string>
+    <string name="param_conv_density">چگالی توده‌ای مواد (تن بر مترمکعب):</string>
+
+    <!-- Screen -->
+    <string name="param_cscr_mesh">اندازه روزنه سرند (چشمه - میلی‌متر):</string>
+    <string name="param_cscr_open_area">نسبت سطح باز سرند (درصد):</string>
+    <string name="param_cscr_angle">زاویه شیب نصب سرند (درجه):</string>
+    <string name="param_cscr_aperture">نوع چشمه سرند (1=مربع، 2=مستطیل، 3=گرد):</string>
+    <string name="param_cscr_moisture">درصد رطوبت سطحی مواد روی سرند:</string>
+    <string name="param_cscr_water">میزان آب اسپری شستشو (مترمکعب بر ساعت):</string>
+
+    <!-- Dense Medium Cyclone -->
+    <string name="param_dmcy_med_density">چگالی واسطه سنگین عملیاتی (تن/مترمکعب):</string>
+    <string name="param_dmcy_diameter">قطر بدنه سیکلون (میلی‌متر):</string>
+    <string name="param_dmcy_model_type">انتخاب مدل (1=نسبت کات پوینت، 2=شیفت کات پوینت):</string>
+
+    <!-- Magnetic Separator -->
+    <string name="param_dofi_field_strength">شدت میدان مغناطیسی (تسلا):</string>
+    <string name="param_dofi_sat_mag">مغناطیس‌شدگی اشباع ماتریس:</string>
+    <string name="param_dofi_velocity">سرعت جریان دوغاب در ماتریس (سانتی‌متر/ثانیه):</string>
+    <string name="param_dofi_recovery">نسبت بازیابی فاز مغناطیسی:</string>
+
+    <!-- Dynawhirlpool -->
+    <string name="param_dyna_density">چگالی فرآیندی واسطه سنگین (تن/مترمکعب):</string>
+
+    <!-- Elutriator -->
+    <string name="param_elut_bypass">نسبت میانبر زدن آب (کسری):</string>
+    <string name="param_elut_sharpness">شاخص صراحت و تیز بودن جدایش:</string>
+    <string name="param_elut_v50">سرعت متوسط سیال در بخش جدایش (سانتی‌متر/ثانیه):</string>
+    <string name="param_elut_sphericity">ضریب کرویت متوسط ذرات معدنی:</string>
+
+    <!-- Crusher -->
+    <string name="param_emjc_gap">گلوگاه خروجی سنگ‌شکن (GAP - میلی‌متر):</string>
+    <string name="param_emjc_rmax">ضریب حداکثر اندازه (rmax):</string>
+    <string name="param_emjc_m">ضریب توزیع شکست (m):</string>
+    <string name="param_emjc_wi">شاخص کار ضربه سنگ‌شکن (کیلووات ساعت بر تن):</string>
+
+    <!-- Hydrocyclone -->
+    <string name="param_wicy_diameter">قطر بدنه هیدروسیکلون (میلی‌متر):</string>
+    <string name="param_wicy_vortex">قطر ورتکس فایندر (میلی‌متر):</string>
+    <string name="param_wicy_apex">قطر اپکس خروجی ته ریز (میلی‌متر):</string>
+    <string name="param_wicy_inlet">قطر دهانه ورودی خوراک (میلی‌متر):</string>
+    <string name="param_wicy_water">درصد آب موجود در خوراک ورودی:</string>
+
+    <!-- Grinding Mill -->
+    <string name="param_mill_length">طول آسیا (متر):</string>
+    <string name="param_mill_diameter">قطر آسیا (متر):</string>
+    <string name="param_mill_wi">شاخص کار باند سنگ (kWh/ton):</string>
+    <string name="param_mill_speed">سرعت چرخش نسبی (درصد سرعت بحرانی):</string>
+    <string name="param_mill_filling">درصد حجم پرشدگی آسیا توسط بار گلوله:</string>
+
+    <!-- Flotation -->
+    <string name="param_fltn_rate_const">ثابت نرخ سینتیک فلوتاسیون k (بر دقیقه):</string>
+    <string name="param_fltn_max_rec">حداکثر بازیابی فلوتاسیون نهایی (R infinity - کسری):</string>
+    <string name="param_fltn_cells">تعداد سلول‌های سری در بانک فلوتاسیون:</string>
+
+    <!-- Feed Stream Config -->
+    <string name="feed_solid_rate">دبی جرمی جامدات خشک (تن بر ساعت):</string>
+    <string name="feed_water_rate">دبی جریان آب (مترمکعب بر ساعت):</string>
+    <string name="feed_solid_density">چگالی مطلق ذرات جامد (تن بر مترمکعب):</string>
+    <string name="feed_psd_title">ویرایش توزیع ابعاد ذرات خوراک (درصد عبوری انباشته):</string>
+
+    <!-- Report Strings -->
+    <string name="rep_stream_id">جریان</string>
+    <string name="rep_solid_flow">جرمی جامد (t/h)</string>
+    <string name="rep_water_flow">آب (m³/h)</string>
+    <string name="rep_percent_solids">درصد جامد جرمی</string>
+    <string name="rep_solid_density">چگالی جامد</string>
+    <string name="rep_psd_header">دانه بندی جریان‌ها (درصد عبوری انباشته)</string>
+    <string name="rep_no_data">داده‌ای جهت نمایش وجود ندارد. ابتدا فلوشیت را ساخته و شبیه‌سازی را اجرا کنید.</string>
+</resources>

@@ -1,0 +1,8 @@
+Modsim/
+Vetgraph/
+temp_repo/
+ModSImAndroid/app/build/
+ModSImAndroid/.gradle/
+ModSImAndroid/build/
+.gradle/
+*.apk
