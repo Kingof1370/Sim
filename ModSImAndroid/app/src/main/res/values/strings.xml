@@ -41,6 +41,12 @@
     <string name="model_wicy_name">هیدروسیکلون کلاسیفایر (WICY)</string>
     <string name="model_mill_name">آسیای گلوله‌ای / آسیای میله‌ای (MILL)</string>
     <string name="model_fltn_name">سلول/بانک فلوتاسیون (FLTN)</string>
+    <string name="model_gyra_name">سنگ‌شکن دواری مخروطی (GYRA)</string>
+    <string name="model_crsh_name">سنگ‌شکن مخروطی هیدروکن (CRSH)</string>
+    <string name="model_sagm_name">آسیای نیمه خودشکن / خودشه (SAGM)</string>
+    <string name="model_hpgr_name">غلتک‌های فشاری تحت فشار بالا (HPGR)</string>
+    <string name="model_spir_name">مارپیچ تغلیظ ثقلی اسپیرال (SPIR)</string>
+    <string name="model_sjig_name">جداکننده ثقلی جیگ بستر لرزان (SJIG)</string>
 
     <!-- Unit Parameter Labels (Persian) -->
     <!-- Conveyor -->
@@ -103,6 +109,46 @@
     <string name="param_fltn_rate_const">ثابت نرخ سینتیک فلوتاسیون k (بر دقیقه):</string>
     <string name="param_fltn_max_rec">حداکثر بازیابی فلوتاسیون نهایی (R infinity - کسری):</string>
     <string name="param_fltn_cells">تعداد سلول‌های سری در بانک فلوتاسیون:</string>
+    <string name="param_fltn_volume">حجم دوغاب سلول (متر مکعب):</string>
+
+    <!-- Gyratory Crusher -->
+    <string name="param_gyra_oss">گلوگاه خروجی سمت باز (OSS - میلی‌متر):</string>
+    <string name="param_gyra_pt">ضریب توزیع شکست محصول نهایی (Pt):</string>
+    <string name="param_gyra_wi">شاخص کار ضربه سنگ (Wi - کیلووات ساعت بر تن):</string>
+
+    <!-- Cone Crusher Whiten -->
+    <string name="param_crsh_css">گلوگاه خروجی سمت بسته (CSS - میلی‌متر):</string>
+    <string name="param_crsh_kk">نسبت تولید نرمه در حین شکست (KK):</string>
+    <string name="param_crsh_wi">شاخص کار ضربه سنگ مخروطی (kWh/ton):</string>
+    <string name="param_crsh_k1">ضریب فاکتور طبقه‌بندی کالیبراسیون K1:</string>
+    <string name="param_crsh_k2">ضریب فاکتور طبقه‌بندی کالیبراسیون K2:</string>
+    <string name="param_crsh_type">نوع دستگاه سنگ‌شکن (0=استاندارد سایمونز، 1=شورت‌هد):</string>
+
+    <!-- SAG Mill -->
+    <string name="param_sagm_diam">قطر داخلی بدنه آسیا (متر):</string>
+    <string name="param_sagm_len">طول موثر آسیا (متر):</string>
+    <string name="param_sagm_jball">درصد حجم پرشدگی بار گلوله فولادی:</string>
+    <string name="param_sagm_jtotal">درصد کل حجم پرشدگی آسیا (پالپ و گلوله):</string>
+    <string name="param_sagm_afactor">ضریب سختی دینامیکی سنگ خوراک (A):</string>
+    <string name="param_sagm_kattr">ثابت سینتیک فرسایش و سایش سطحی (K_attr):</string>
+    <string name="param_sagm_tau">زمان ماند اسمی فرآیند آسیا (دقیقه):</string>
+
+    <!-- HPGR -->
+    <string name="param_hpgr_diam">قطر رولرهای فشاری (متر):</string>
+    <string name="param_hpgr_width">عرض عملیاتی غلتک‌ها (متر):</string>
+    <string name="param_hpgr_speed">سرعت خطی چرخش غلتک‌ها (متر بر ثانیه):</string>
+    <string name="param_hpgr_force">فشار ویژه هیدرولیک کاری (N/mm²):</string>
+    <string name="param_hpgr_gap">فاصله گلوگاه عملیاتی غلتک‌ها (میلی‌متر):</string>
+    <string name="param_hpgr_bypass">نسبت عبور مستقیم خوراک از لبه رولرها (Bypass):</string>
+
+    <!-- Spiral -->
+    <string name="param_spir_outer">موقعیت نسبی اسپلیتر بخش بیرونی (کسری):</string>
+    <string name="param_spir_inner">موقعیت نسبی اسپلیتر بخش داخلی (کسری):</string>
+    <string name="param_spir_num">تعداد مارپیچ‌های موازنه جرمی موازی:</string>
+
+    <!-- Jig -->
+    <string name="param_jig_cutter">ارتفاع تیغه جداکننده بستر در جیگ (cutter height):</string>
+    <string name="param_jig_strat">ضریب طبقه‌بندی تعادل بستر لرزان جیگ:</string>
 
     <!-- Feed Stream Config -->
     <string name="feed_solid_rate">دبی جرمی جامدات خشک (تن بر ساعت):</string>

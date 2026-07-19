@@ -87,6 +87,12 @@ public class FlowsheetSolver {
 
                     maxError = Math.max(maxError, Math.max(solidErr, waterErr));
 
+                    // Also check component flows error
+                    for (int c = 0; c < Stream.NUM_COMPONENTS; c++) {
+                        double compErr = calculateRelativeError(prev.componentFlows[c], s.getComponentFlows()[c]);
+                        maxError = Math.max(maxError, compErr);
+                    }
+
                     // Also check PSD error
                     for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
                         double psdErr = Math.abs(prev.psd[i] - s.getPsd()[i]);
@@ -128,11 +134,14 @@ public class FlowsheetSolver {
     private static class StreamState {
         double solidFlowRate;
         double waterFlowRate;
+        double[] componentFlows;
         double[] psd;
 
         StreamState(Stream s) {
             this.solidFlowRate = s.getSolidFlowRate();
             this.waterFlowRate = s.getWaterFlowRate();
+            this.componentFlows = new double[Stream.NUM_COMPONENTS];
+            System.arraycopy(s.getComponentFlows(), 0, this.componentFlows, 0, Stream.NUM_COMPONENTS);
             this.psd = new double[Stream.NUM_SIZE_CLASSES];
             System.arraycopy(s.getPsd(), 0, this.psd, 0, Stream.NUM_SIZE_CLASSES);
         }

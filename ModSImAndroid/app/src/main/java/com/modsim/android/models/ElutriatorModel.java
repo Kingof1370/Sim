@@ -39,61 +39,79 @@ public class ElutriatorModel extends UnitModel {
         Stream in = inputs.get(0);
         double totalSolidFlow = in.getSolidFlowRate();
         double totalWaterFlow = in.getWaterFlowRate();
-        double solidDensity = in.getSolidDensity();
 
         double bypass = parameters[0];
         double sharpness = parameters[1];
         double v50 = parameters[2];
         double sphericity = parameters[3];
 
+        double[] sizeClasses = Stream.SIZE_CLASSES;
+        int numClasses = Stream.NUM_SIZE_CLASSES;
+        int numComps = Stream.NUM_COMPONENTS;
+
         double[] feedPsd = in.getPsd();
-        double[] underPsd = new double[Stream.NUM_SIZE_CLASSES];
-        double[] overPsd = new double[Stream.NUM_SIZE_CLASSES];
+        double[] underPsd = new double[numClasses];
+        double[] overPsd = new double[numClasses];
+
+        double[] inCompFlows = in.getComponentFlows();
+        double[] underCompFlows = new double[numComps];
+        double[] overCompFlows = new double[numComps];
 
         double underflowSolidFlow = 0;
         double overflowSolidFlow = 0;
 
-        double[] sizeClasses = Stream.SIZE_CLASSES;
+        double[] densities = in.getComponentDensities();
 
-        for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
+        for (int i = 0; i < numClasses; i++) {
             double dp = sizeClasses[i]; // in mm
-
-            // Calculate terminal settling velocity Vt in cm/s
-            double Vt = 0;
-            if (dp > 0 && solidDensity > 1.0) {
-                // Approximate mineral particle terminal settling velocity in water (cm/s)
-                Vt = 8.5 * Math.pow(dp, 1.2) * Math.sqrt(solidDensity - 1.0) * sphericity;
-            }
-
-            // Logistic partition curve to underflow
-            double y_i = bypass;
-            if (Vt > 0 && v50 > 0) {
-                double exponent = -sharpness * Math.log(Vt / v50);
-                // Clamp exponent to avoid overflow
-                exponent = Math.max(-20.0, Math.min(20.0, exponent));
-                double p = 1.0 / (1.0 + Math.exp(exponent));
-                y_i = bypass + (1.0 - bypass) * p;
-            }
-            y_i = Math.max(0.0, Math.min(1.0, y_i));
-
             double prevFeedPassing = (i == 0) ? 0.0 : feedPsd[i - 1];
             double fracFeed = (feedPsd[i] - prevFeedPassing) / 100.0;
             if (fracFeed < 0) fracFeed = 0;
 
-            double fracUnder = fracFeed * y_i;
-            double fracOver = fracFeed * (1.0 - y_i);
+            double fracUnderClass = 0;
+            double fracOverClass = 0;
 
-            underflowSolidFlow += fracUnder * totalSolidFlow;
-            overflowSolidFlow += fracOver * totalSolidFlow;
+            for (int c = 0; c < numComps; c++) {
+                double rho_c = densities[c];
 
-            underPsd[i] = fracUnder * totalSolidFlow;
-            overPsd[i] = fracOver * totalSolidFlow;
+                // Calculate terminal settling velocity Vt in cm/s for this specific mineral
+                double Vt = 0;
+                if (dp > 0 && rho_c > 1.0) {
+                    Vt = 8.5 * Math.pow(dp, 1.2) * Math.sqrt(rho_c - 1.0) * sphericity;
+                }
+
+                // Logistic partition curve to underflow
+                double y_ic = bypass;
+                if (Vt > 0 && v50 > 0) {
+                    double exponent = -sharpness * Math.log(Vt / v50);
+                    exponent = Math.max(-20.0, Math.min(20.0, exponent));
+                    double p = 1.0 / (1.0 + Math.exp(exponent));
+                    y_ic = bypass + (1.0 - bypass) * p;
+                }
+                y_ic = Math.max(0.01, Math.min(0.99, y_ic));
+
+                double compMassInClass = inCompFlows[c] * fracFeed;
+                double underCompMass = compMassInClass * y_ic;
+                double overCompMass = compMassInClass * (1.0 - y_ic);
+
+                underCompFlows[c] += underCompMass;
+                overCompFlows[c] += overCompMass;
+
+                fracUnderClass += underCompMass;
+                fracOverClass += overCompMass;
+            }
+
+            underflowSolidFlow += fracUnderClass;
+            overflowSolidFlow += fracOverClass;
+
+            underPsd[i] = fracUnderClass;
+            overPsd[i] = fracOverClass;
         }
 
         // Reconstruct cumulative PSDs
         double cumUnder = 0;
         double cumOver = 0;
-        for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
+        for (int i = 0; i < numClasses; i++) {
             cumUnder += underPsd[i];
             cumOver += overPsd[i];
             underPsd[i] = cumUnder;
@@ -102,28 +120,30 @@ public class ElutriatorModel extends UnitModel {
 
         // Normalize PSDs
         if (underflowSolidFlow > 0) {
-            for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
+            for (int i = 0; i < numClasses; i++) {
                 underPsd[i] = (underPsd[i] / underflowSolidFlow) * 100.0;
+                if (underPsd[i] > 100.0) underPsd[i] = 100.0;
             }
         } else {
-            for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) underPsd[i] = 100.0;
+            for (int i = 0; i < numClasses; i++) underPsd[i] = 100.0;
         }
 
         if (overflowSolidFlow > 0) {
-            for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
+            for (int i = 0; i < numClasses; i++) {
                 overPsd[i] = (overPsd[i] / overflowSolidFlow) * 100.0;
+                if (overPsd[i] > 100.0) overPsd[i] = 100.0;
             }
         } else {
-            for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) overPsd[i] = 100.0;
+            for (int i = 0; i < numClasses; i++) overPsd[i] = 100.0;
         }
 
         underflow.setSolidFlowRate(underflowSolidFlow);
-        underflow.setSolidDensity(solidDensity);
         underflow.setPsd(underPsd);
+        underflow.setComponentFlows(underCompFlows);
 
         overflow.setSolidFlowRate(overflowSolidFlow);
-        overflow.setSolidDensity(solidDensity);
         overflow.setPsd(overPsd);
+        overflow.setComponentFlows(overCompFlows);
 
         // Water reports to underflow according to bypass parameter
         double underWaterFlow = totalWaterFlow * bypass;

@@ -42,6 +42,7 @@ public class ConveyorModel extends UnitModel {
         double totalWaterFlow = 0;
         double weightedDensitySum = 0;
         double[] blendedPsd = new double[Stream.NUM_SIZE_CLASSES];
+        double[] blendedCompFlows = new double[Stream.NUM_COMPONENTS];
 
         for (Stream in : inputs) {
             double sf = in.getSolidFlowRate();
@@ -52,6 +53,11 @@ public class ConveyorModel extends UnitModel {
             double[] psd = in.getPsd();
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
                 blendedPsd[i] += psd[i] * sf;
+            }
+
+            double[] compFlows = in.getComponentFlows();
+            for (int c = 0; c < Stream.NUM_COMPONENTS; c++) {
+                blendedCompFlows[c] += compFlows[c];
             }
         }
 
@@ -69,7 +75,7 @@ public class ConveyorModel extends UnitModel {
 
         out.setSolidFlowRate(totalSolidFlow);
         out.setWaterFlowRate(totalWaterFlow);
-        out.setSolidDensity(blendedDensity);
+        out.setComponentFlows(blendedCompFlows);
         out.setPsd(blendedPsd);
 
         // Calculate maximum capacity of the belt
@@ -81,7 +87,6 @@ public class ConveyorModel extends UnitModel {
         double bulkDensity = parameters[5];
 
         // Troughed belt area simplified estimation:
-        // Area = Area of trough section + Area of circular surcharge section
         double edgeWidth = (widthM - 2.0 * freeboardM) / 3.0; // Assume 3 equal parts
         double b = edgeWidth; // Base part
         double c = edgeWidth; // Wing parts
@@ -93,7 +98,5 @@ public class ConveyorModel extends UnitModel {
 
         double totalArea = troughArea + surchargeArea;
         double capacityTh = totalArea * bulkDensity * speed * 3600.0; // t/h
-
-        // Capacity check can be saved as status or used in UI
     }
 }

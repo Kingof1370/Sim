@@ -43,7 +43,6 @@ public class ScreenModel extends UnitModel {
         Stream in = inputs.get(0);
         double totalSolidFlow = in.getSolidFlowRate();
         double totalWaterFlow = in.getWaterFlowRate() + parameters[5]; // Include water sprays
-        double solidDensity = in.getSolidDensity();
 
         double[] feedPsd = in.getPsd();
         double[] oversizePsd = new double[Stream.NUM_SIZE_CLASSES];
@@ -79,7 +78,6 @@ public class ScreenModel extends UnitModel {
             } else {
                 E_i = 1.0 - Math.exp(-0.693 * Math.pow(dp / d50, b));
             }
-            // Ensure bounds
             E_i = Math.max(0.0, Math.min(1.0, E_i));
 
             double prevFeedPassing = (i == 0) ? 0.0 : feedPsd[i - 1];
@@ -110,6 +108,7 @@ public class ScreenModel extends UnitModel {
         if (oversizeSolidFlow > 0) {
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
                 oversizePsd[i] = (oversizePsd[i] / oversizeSolidFlow) * 100.0;
+                if (oversizePsd[i] > 100.0) oversizePsd[i] = 100.0;
             }
         } else {
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) oversizePsd[i] = 100.0;
@@ -118,18 +117,30 @@ public class ScreenModel extends UnitModel {
         if (undersizeSolidFlow > 0) {
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
                 undersizePsd[i] = (undersizePsd[i] / undersizeSolidFlow) * 100.0;
+                if (undersizePsd[i] > 100.0) undersizePsd[i] = 100.0;
             }
         } else {
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) undersizePsd[i] = 100.0;
         }
 
         oversize.setSolidFlowRate(oversizeSolidFlow);
-        oversize.setSolidDensity(solidDensity);
         oversize.setPsd(oversizePsd);
 
         undersize.setSolidFlowRate(undersizeSolidFlow);
-        undersize.setSolidDensity(solidDensity);
         undersize.setPsd(undersizePsd);
+
+        // Distribute multi-component mineral mass flows
+        double[] inCompFlows = in.getComponentFlows();
+        double[] overCompFlows = new double[Stream.NUM_COMPONENTS];
+        double[] underCompFlows = new double[Stream.NUM_COMPONENTS];
+
+        double overFrac = (totalSolidFlow > 0) ? (oversizeSolidFlow / totalSolidFlow) : 0.5;
+        for (int c = 0; c < Stream.NUM_COMPONENTS; c++) {
+            overCompFlows[c] = inCompFlows[c] * overFrac;
+            underCompFlows[c] = inCompFlows[c] * (1.0 - overFrac);
+        }
+        oversize.setComponentFlows(overCompFlows);
+        undersize.setComponentFlows(underCompFlows);
 
         // Water distribution:
         double moisturePct = parameters[4];
@@ -138,7 +149,6 @@ public class ScreenModel extends UnitModel {
             oversizeWaterFlow = oversizeSolidFlow * (moisturePct / (100.0 - moisturePct));
         }
 
-        // Ensure oversize water flow doesn't exceed total available water
         oversizeWaterFlow = Math.min(oversizeWaterFlow, totalWaterFlow);
         double undersizeWaterFlow = totalWaterFlow - oversizeWaterFlow;
 

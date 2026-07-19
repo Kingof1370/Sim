@@ -157,10 +157,55 @@ public class UnitConfigDialog extends Dialog {
                     getContext().getString(R.string.param_fltn_rate_const),
                     getContext().getString(R.string.param_fltn_max_rec),
                     getContext().getString(R.string.param_fltn_cells),
-                    getContext().getString(R.string.param_fltn_cells) // Volume parameter slot
+                    getContext().getString(R.string.param_fltn_volume)
+                };
+            case "GYRA":
+                return new String[]{
+                    getContext().getString(R.string.param_gyra_oss),
+                    getContext().getString(R.string.param_gyra_pt),
+                    getContext().getString(R.string.param_gyra_wi)
+                };
+            case "CRSH":
+                return new String[]{
+                    getContext().getString(R.string.param_crsh_css),
+                    getContext().getString(R.string.param_crsh_kk),
+                    getContext().getString(R.string.param_crsh_wi),
+                    getContext().getString(R.string.param_crsh_k1),
+                    getContext().getString(R.string.param_crsh_k2),
+                    getContext().getString(R.string.param_crsh_type)
+                };
+            case "SAGM":
+                return new String[]{
+                    getContext().getString(R.string.param_sagm_diam),
+                    getContext().getString(R.string.param_sagm_len),
+                    getContext().getString(R.string.param_sagm_jball),
+                    getContext().getString(R.string.param_sagm_jtotal),
+                    getContext().getString(R.string.param_sagm_afactor),
+                    getContext().getString(R.string.param_sagm_kattr),
+                    getContext().getString(R.string.param_sagm_tau)
+                };
+            case "HPGR":
+                return new String[]{
+                    getContext().getString(R.string.param_hpgr_diam),
+                    getContext().getString(R.string.param_hpgr_width),
+                    getContext().getString(R.string.param_hpgr_speed),
+                    getContext().getString(R.string.param_hpgr_force),
+                    getContext().getString(R.string.param_hpgr_gap),
+                    getContext().getString(R.string.param_hpgr_bypass)
+                };
+            case "SPIR":
+                return new String[]{
+                    getContext().getString(R.string.param_spir_outer),
+                    getContext().getString(R.string.param_spir_inner),
+                    getContext().getString(R.string.param_spir_num)
+                };
+            case "SJIG":
+                return new String[]{
+                    getContext().getString(R.string.param_jig_cutter),
+                    getContext().getString(R.string.param_jig_strat)
                 };
             default:
-                return new String[]{"پارامتر ۱", "پارامتر ۲", "پارامتر ۳", "پارامتر ۴", "پارامتر ۵", "پارامتر ۶"};
+                return new String[]{"پارامتر ۱", "پارامتر ۲", "پارامتر ۳", "پارامتر ۴", "پارامتر ۵", "پارامتر ۶", "پارامتر ۷"};
         }
     }
 }

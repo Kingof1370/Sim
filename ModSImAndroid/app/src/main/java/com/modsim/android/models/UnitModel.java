@@ -10,6 +10,8 @@ public abstract class UnitModel {
     protected double[] parameters;
     protected List<String> inputStreams = new ArrayList<>();
     protected List<String> outputStreams = new ArrayList<>();
+    protected float x = 100.0f;
+    protected float y = 100.0f;
 
     public UnitModel(String id, String type, int numParams) {
         this.id = id;
@@ -41,6 +43,22 @@ public abstract class UnitModel {
 
     public List<String> getOutputStreams() {
         return outputStreams;
+    }
+
+    public float getX() {
+        return x;
+    }
+
+    public void setX(float x) {
+        this.x = x;
+    }
+
+    public float getY() {
+        return y;
+    }
+
+    public void setY(float y) {
+        this.y = y;
     }
 
     public void addInputStream(String streamId) {

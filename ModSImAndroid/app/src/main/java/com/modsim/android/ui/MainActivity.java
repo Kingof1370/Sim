@@ -157,7 +157,10 @@ public class MainActivity extends AppCompatActivity implements FlowsheetView.OnN
         layout.setPadding(32, 16, 32, 16);
 
         final Spinner spinner = new Spinner(this);
-        String[] types = {"CONV", "CSCR", "DMCY", "DOFI", "DYNA", "ELUT", "EMJC", "WICY", "MILL", "FLTN"};
+        String[] types = {
+            "CONV", "CSCR", "DMCY", "ELUT", "WICY", "MILL", "FLTN",
+            "EMJC", "GYRA", "CRSH", "SAGM", "HPGR", "SPIR", "SJIG"
+        };
         ArrayAdapter<String> adapter = new ArrayAdapter<>(this, android.R.layout.simple_spinner_item, types);
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item);
         spinner.setAdapter(adapter);
@@ -180,15 +183,19 @@ public class MainActivity extends AppCompatActivity implements FlowsheetView.OnN
             switch (type) {
                 case "CONV": unit = new ConveyorModel(name); break;
                 case "CSCR": unit = new ScreenModel(name); break;
-                case "DMCY": unit = new DenseMediumCyclone(name); break; // alias
-                case "DOFI": unit = new FlotationModel(name); break; // fallback to flotation if needed or dedicated
-                case "DYNA": unit = new ElutriatorModel(name); break;
+                case "DMCY": unit = new DenseMediumCyclone(name); break;
                 case "ELUT": unit = new ElutriatorModel(name); break;
-                case "EMJC": unit = new CrusherModel(name); break;
                 case "WICY": unit = new CycloneModel(name); break;
                 case "MILL": unit = new MillModel(name); break;
                 case "FLTN": unit = new FlotationModel(name); break;
-                default: unit = new CrusherModel(name); break;
+                case "EMJC": unit = new CrusherModel(name); break;
+                case "GYRA": unit = new GyratoryCrusherModel(name); break;
+                case "CRSH": unit = new ConeCrusherModel(name); break;
+                case "SAGM": unit = new AutogenousMillModel(name); break;
+                case "HPGR": unit = new HighPressureGrindingRoll(name); break;
+                case "SPIR": unit = new SpiralModel(name); break;
+                case "SJIG": unit = new JigModel(name); break;
+                default: unit = new ConveyorModel(name); break;
             }
 
             flowsheetView.addUnitWithPosition(unit);

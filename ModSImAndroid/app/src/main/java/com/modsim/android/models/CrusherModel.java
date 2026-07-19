@@ -15,7 +15,6 @@ public class CrusherModel extends UnitModel {
 
     public CrusherModel(String id) {
         super(id, "EMJC", 4);
-        // Default parameters
         parameters[0] = 25.0;  // 25 mm gap
         parameters[1] = 1.2;   // rmax = 1.2
         parameters[2] = 0.85;  // m = 0.85
@@ -36,7 +35,6 @@ public class CrusherModel extends UnitModel {
         Stream in = inputs.get(0);
         double totalSolidFlow = in.getSolidFlowRate();
         double totalWaterFlow = in.getWaterFlowRate();
-        double solidDensity = in.getSolidDensity();
 
         double gap = parameters[0];
         double rmax = parameters[1];
@@ -46,7 +44,12 @@ public class CrusherModel extends UnitModel {
         double[] productMass = new double[Stream.NUM_SIZE_CLASSES];
         double[] sizeClasses = Stream.SIZE_CLASSES;
 
-        // Step 1: Compute feed mass in each size class
+        // Multi-component mass flows
+        double[] inCompFlows = in.getComponentFlows();
+        double[] outCompFlows = new double[Stream.NUM_COMPONENTS];
+        System.arraycopy(inCompFlows, 0, outCompFlows, 0, Stream.NUM_COMPONENTS);
+
+        // Compute feed mass in each size class
         double[] feedMassFrac = new double[Stream.NUM_SIZE_CLASSES];
         for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
             double prevVal = (i == 0) ? 0.0 : feedPsd[i - 1];
@@ -54,23 +57,13 @@ public class CrusherModel extends UnitModel {
             if (feedMassFrac[i] < 0) feedMassFrac[i] = 0;
         }
 
-        // Step 2: Breakage process
-        // In EMJC, material larger than gap is broken. Material smaller passes through.
-        // Product mass consists of uncrushed feed + crushed products.
         for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
             double dp = sizeClasses[i];
             double massInClass = feedMassFrac[i] * totalSolidFlow;
 
             if (dp <= gap) {
-                // Passes straight through
                 productMass[i] += massInClass;
             } else {
-                // Crushed! The mass is distributed into smaller classes.
-                // We distribute among size classes where dp_j <= gap.
-                double totalDistributed = 0.0;
-                double maxD = gap * rmax;
-
-                // Find how many classes are <= gap
                 int numFinesClasses = 0;
                 for (int j = 0; j < Stream.NUM_SIZE_CLASSES; j++) {
                     if (sizeClasses[j] <= gap) {
@@ -79,14 +72,10 @@ public class CrusherModel extends UnitModel {
                 }
 
                 if (numFinesClasses == 0) {
-                    // Fallback to class 0
                     productMass[0] += massInClass;
                     continue;
                 }
 
-                // Breakage function: B(r) = (r / rmax)^m
-                // r = dp / GAP
-                // We normalize so that sum of fragments is exactly equal to broken mass.
                 double[] B_val = new double[numFinesClasses];
                 double sumB = 0;
                 for (int j = 0; j < numFinesClasses; j++) {
@@ -95,7 +84,7 @@ public class CrusherModel extends UnitModel {
                     if (B_val[j] > 1.0) B_val[j] = 1.0;
                 }
 
-                // Fractional breakage to each size class j
+                double totalDistributed = 0.0;
                 for (int j = 0; j < numFinesClasses; j++) {
                     double prevB = (j == 0) ? 0.0 : B_val[j - 1];
                     double fraction = B_val[j] - prevB;
@@ -104,7 +93,6 @@ public class CrusherModel extends UnitModel {
                     totalDistributed += fraction * massInClass;
                 }
 
-                // If some mass is left over due to normalization, add to highest class under gap
                 double diff = massInClass - totalDistributed;
                 if (diff > 0) {
                     productMass[numFinesClasses - 1] += diff;
@@ -112,7 +100,6 @@ public class CrusherModel extends UnitModel {
             }
         }
 
-        // Step 3: Reconstruct cumulative PSD for the output
         double[] productPsd = new double[Stream.NUM_SIZE_CLASSES];
         double runningSum = 0;
         for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
@@ -120,7 +107,6 @@ public class CrusherModel extends UnitModel {
             productPsd[i] = runningSum;
         }
 
-        // Normalize cumulative PSD to percentage
         if (totalSolidFlow > 0) {
             for (int i = 0; i < Stream.NUM_SIZE_CLASSES; i++) {
                 productPsd[i] = (productPsd[i] / totalSolidFlow) * 100.0;
@@ -132,7 +118,7 @@ public class CrusherModel extends UnitModel {
 
         out.setSolidFlowRate(totalSolidFlow);
         out.setWaterFlowRate(totalWaterFlow);
-        out.setSolidDensity(solidDensity);
+        out.setComponentFlows(outCompFlows);
         out.setPsd(productPsd);
     }
 }
